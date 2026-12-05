@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
+import { jwtOperations } from './jwt.js';
 import { extensions, inspectCalls } from './calls.js';
 
 const excluded = new Set(['.git', 'node_modules', 'dist', 'build', 'coverage', '.next', '.venv', 'venv', 'vendor', 'target', '.gradle', '.build', '__pycache__']);
@@ -64,6 +65,10 @@ export async function scan(root) {
           ts.forEachChild(node, visit);
         }
         visit(source);
+        if (source.statements.some(stmt => ts.isImportDeclaration(stmt) &&
+            ['jsonwebtoken', '@nestjs/jwt'].includes(stmt.moduleSpecifier.text))) {
+          for (const finding of jwtOperations(source, file)) findings.push(finding);
+        }
       }
     }
   }

@@ -25,6 +25,22 @@ src/keys.py:12 api-call rsa.generate_private_key RSA
 
 Omit the directory to scan the current working directory. Use `--json` for a machine-readable report and `--fail-on-findings` for a CI gate. A completed scan exits with 0 by default, a scan or usage error exits with 1, and findings with the gate enabled exit with 2.
 
+## Trace a JWT algorithm to its caller
+
+In JavaScript and TypeScript, the scanner binds ESM imports of `jsonwebtoken` and recognizes typed NestJS `JwtService` receivers. For signing and verification calls with inline options, it follows same-file scalar constants to the asymmetric algorithm literal. Both the call site and the value's origin appear in the report.
+
+```ts
+import { sign as issue } from 'jsonwebtoken';
+const algorithm = 'PS256';
+issue(payload, privateKey, { algorithm });
+```
+
+```text
+tokens.ts:3 jsonwebtoken.sign PS256 ← algorithm:2 ← tokens.ts:2
+```
+
+JSON identifies the stronger evidence as `jwt-operation`. An inline literal may also produce an `algorithm-literal` inventory record. Counts describe evidence records. Runtime defaults, CommonJS imports, cross-file constants and options passed through variables are outside this trace.
+
 ## Detection coverage
 
 | Languages | Examples of recognized source evidence |

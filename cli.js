@@ -17,7 +17,12 @@ try {
     else {
       for (const item of report.findings) {
         const location = item.line ? item.file + ':' + item.line : item.file;
-        console.log(location, item.kind, item.api ?? item.property ?? item.section, item.name);
+        if (item.kind === 'jwt-operation') {
+          const via = item.via.map(step => step.symbol + ':' + step.line);
+          console.log(location, item.api, item.name, '←', [...via, item.file + ':' + item.definitionLine].join(' ← '));
+        } else {
+          console.log(location, item.kind, item.api ?? item.property ?? item.section, item.name);
+        }
       }
       console.log(report.filesScanned, 'files scanned,', report.findings.length, 'indicators');
     }
