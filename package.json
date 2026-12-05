@@ -15,9 +15,10 @@
     "node": ">=22.8.0"
   },
   "dependencies": {
+    "@lumis-sh/wasm-swift": "0.26.7",
     "tree-sitter-wasms": "0.1.13",
     "typescript": "6.0.3",
-    "web-tree-sitter": "0.24.7"
+    "web-tree-sitter": "0.25.10"
   },
   "repository": "https://github.com/kodustech/crypto-inventory.git"
 }

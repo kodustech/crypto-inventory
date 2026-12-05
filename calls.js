@@ -1,4 +1,4 @@
-import Parser from 'web-tree-sitter';
+import { Language, Parser } from 'web-tree-sitter';
 import { fileURLToPath } from 'node:url';
 
 // The key selects an AST node type. Each expression is anchored at the call site
@@ -60,8 +60,11 @@ export async function inspectCalls(profile, code, file) {
   initialized ??= Parser.init();
   await initialized;
   if (!grammars.has(profile.language)) {
-    const url = import.meta.resolve('tree-sitter-wasms/out/tree-sitter-' + profile.language + '.wasm');
-    grammars.set(profile.language, Parser.Language.load(fileURLToPath(url)));
+    const modulePath = profile.language === 'swift'
+      ? '@lumis-sh/wasm-swift/tree-sitter-swift.wasm'
+      : 'tree-sitter-wasms/out/tree-sitter-' + profile.language + '.wasm';
+    const url = import.meta.resolve(modulePath);
+    grammars.set(profile.language, Language.load(fileURLToPath(url)));
   }
   const parser = new Parser();
   let tree;
