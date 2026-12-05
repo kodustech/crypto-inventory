@@ -1,11 +1,23 @@
 {
   "name": "crypto-inventory",
   "version": "0.1.0",
-  "description": "Offline inventory of public-key cryptography indicators in JS and TS projects",
+  "description": "Offline public-key cryptography inventory for 14 programming languages",
   "type": "module",
   "license": "Apache-2.0",
-  "bin": { "crypto-inventory": "cli.js" },
-  "scripts": { "test": "node --test" },
-  "engines": { "node": ">=22" },
-  "dependencies": { "typescript": "6.0.3" }
+  "bin": {
+    "crypto-inventory": "cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-exclude=*.test.js --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-branches=100"
+  },
+  "engines": {
+    "node": ">=22.8.0"
+  },
+  "dependencies": {
+    "tree-sitter-wasms": "0.1.13",
+    "typescript": "6.0.3",
+    "web-tree-sitter": "0.24.7"
+  },
+  "repository": "https://github.com/kodustech/crypto-inventory.git"
 }
